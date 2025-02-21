@@ -23,12 +23,8 @@ Growth Dashboard foi construido para acompanhar o crescimento dos entregadores e
 - Visão Empresa:
     - Visão Gerencial: Métricas gerais de comportamento.
     - Visão Tática: Indicadores semanais de crescimento.
-    - Visão Geográfica: Insights de geolocalização.
 - Visão Entregador:
     - Acompanhamentos dos indicadores semanais de crescimento
 - Visão Restaurante:
     - Indicadores semanais de crescimentos dos restaurantes
-    
-    ### Ask for help
-    - Time de Data Science no Discord: @juarez
 """ )
