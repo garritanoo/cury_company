@@ -117,7 +117,7 @@ def distance(df1, fig):
         return fig
 
 def avg_std_time_delivery(df1, festival, op):
-    """ Esta função calcula o tempo médio e o desvio padrçao do tempo de entrega
+    """ Esta função calcula o tempo médio e o desvio padrão do tempo de entrega
 
         Parâmetros:
             Input:
@@ -220,7 +220,7 @@ tab1, tab2, tab3 = st.tabs(['Visão Gerencial', '_', '_'])
 
 with tab1:
     with st.container():
-        st.title('Overall Metrics')
+        st.title('Métricas Gerais')
         
         col1, col2, col3, col4, col5, col6 = st.columns(6, gap='large')
         
@@ -235,21 +235,21 @@ with tab1:
             
         with col3:
             df_aux = avg_std_time_delivery(df1, 'Yes', 'avg_time')
-            col3.metric(label='Tempo Médio de Entrega', value=df_aux)         
+            col3.metric(label='Tempo Médio de Entrega Com Festival', value=df_aux)         
             
             
         with col4:
             df_aux = avg_std_time_delivery(df1, 'Yes','std_time')
-            col4.metric(label='Desvio Padrão de Entrega', value=df_aux)
+            col4.metric(label='Desvio Padrão de Entrega Com Festival', value=df_aux)
             
             
         with col5:
             df_aux = avg_std_time_delivery(df1, 'No', 'avg_time')
-            col5.metric(label='Tempo Médio de Entrega', value=df_aux)
+            col5.metric(label='Tempo Médio de Entrega Sem Festival', value=df_aux)
             
         with col6:
             df_aux = avg_std_time_delivery(df1, 'No', 'std_time')
-            col6.metric(label='Desvio Padrão de Entrega', value=df_aux)
+            col6.metric(label='Desvio Padrão de Entrega Sem Festival', value=df_aux)
             
     with st.container():
         
