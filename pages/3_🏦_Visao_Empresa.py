@@ -242,12 +242,12 @@ df1 = df1.loc[linhas_selecionadas, :]
 # LAYOUT NO STREAMLIT
 # ========================
 
-tab1, tab2, tab3 = st.tabs(['Visão Gerencial', 'Visão Tática', 'Visão Geográfica'])
+tab1, tab2 = st.tabs(['Visão Gerencial', 'Visão Tática'])
 
 with tab1:
     with st.container():
         # Order metric
-        st.markdown('## Orders by Day')
+        st.markdown('## Pedidos por dia')
         fig = order_metric(df1)
         st.plotly_chart(fig, use_container_width=True)    
     
@@ -255,32 +255,26 @@ with tab1:
         col1, col2 = st.columns(2)
     
         with col1:
-            st.markdown('## Traffic Order Share')
+            st.markdown('## Distribuição dos pedidos por tráfego')
             fig = traffic_order_share(df1)
             st.plotly_chart(fig, use_container_width=True)
         
         with col2:
-            st.markdown('## Traffic Order City')
+            st.markdown('## Pedidos por tráfego e cidade')
             fig = traffic_order_city(df1)
             st.plotly_chart(fig, use_container_width=True)
                         
 with tab2:
     with st.container():
-        st.markdown('## Order by Week')
+        st.markdown('## Pedidos por semana')
         fig = order_by_week(df1)
         st.plotly_chart(fig, use_container_width=True)  
         
             
     with st.container():
-        st.markdown('## Order Share by Week')
+        st.markdown('## Distribuição de pedidos por semana')
         fig = order_share_by_week(df1)
         st.plotly_chart(fig, use_container_width=True)
-            
-
-with tab3:
-    with st.container():
-        st.markdown('## Country Maps')
-        country_maps(df1)
             
 
 
