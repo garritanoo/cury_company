@@ -191,7 +191,7 @@ tab1, tab2, tab3 = st.tabs(['Visão Gerencial', '_', '_'])
 
 with tab1:
     with st.container():
-        st.title('Overall Metrics')
+        st.title('Métricas Gerais')
         
         col1, col2, col3, col4 = st.columns(4, gap='large')
         
@@ -203,12 +203,8 @@ with tab1:
             col2.metric(label='Menor idade', value=min_idade, delta=None)
             
         with col3:
-            melhor_condicao = df1.loc[:, "Vehicle_condition"].max()
-            col3.metric(label='Melhor veículo', value=melhor_condicao, delta=None)
-            
-        with col4:
-            pior_condicao = df1.loc[:, "Vehicle_condition"].min()
-            col4.metric(label='Pior veículo', value=pior_condicao, delta=None)
+            quantidade_veiculos_unicos = df1.loc[:, "Type_of_vehicle"].nunique()
+            col3.metric(label='Melhor veículo', value=quantidade_veiculos_unicos, delta=None)
             
     with st.container():
         st.markdown('---')
